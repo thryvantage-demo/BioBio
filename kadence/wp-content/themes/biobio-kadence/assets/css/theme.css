@@ -251,6 +251,42 @@ footer input[type=email]{border:2px solid var(--ink)}footer .btn{background:var(
 .bk-stat .wp-block-kadence-advancedheading{white-space:nowrap}
 .pc .price{padding-right:54px}
 
+/* ===== KADENCE v2 colours: navy-led, yellow only as an accent ===== */
+.khead{background:var(--navy)}
+.ktick{background:#0f1a45}
+.kb-home .bk-hero{background:var(--navy)!important}
+.kb-home .bk-hero:before{background-image:radial-gradient(rgba(255,255,255,.07) 1.6px,transparent 1.8px)}
+.bk-hero .bk-kicker{color:var(--yel)!important}
+.bk-hero h1 .bk-red{color:var(--yel)}
+.bk-hero .bk-intro{color:#dfe5f7}
+.bk-hero .bk-intro strong{background:none;padding:0;color:#fff}
+.kchip{background:rgba(255,255,255,.1);color:#fff}.kchip:hover{background:rgba(255,255,255,.18)}
+.bk-stat-y .bk-tile-txt{color:var(--ink)}
+.bk-heroimg .hslider{box-shadow:0 34px 60px -30px rgba(0,0,0,.7)}
+/* brands back on white */
+.bk-brands .brands{background:#fff;border-bottom:1px solid var(--line)}
+.bk-brands .bhd{color:var(--mute)}
+.bk-brands .btrack span{color:var(--navy);opacity:.55}
+/* add buttons in navy */
+.pc .btn,.woocommerce .pc a.button{background:var(--navy)!important;color:#fff!important}
+.pc .btn:hover,.woocommerce .pc a.button:hover{background:var(--red)!important}
+.off{background:var(--yel);color:var(--ink)}.bogo{background:var(--red)}
+/* stats band: white cards like before */
+.kb-home .bk-stats{background:#fff!important}
+.bk-stats .wp-block-kadence-column{background:#fff;border:1px solid var(--line);border-top:5px solid var(--yel);border-left:1px solid var(--line);border-radius:22px;padding:24px!important}
+.bk-stats .wp-block-kadence-advancedheading{color:var(--navy)!important}
+.bk-stats .bk-on-dark{color:var(--mute)}
+/* reviews on white */
+.bk-reviews .reviews{background:var(--soft)}
+.bk-reviews .rv{box-shadow:0 14px 34px -26px rgba(20,26,46,.5)}
+/* lead: dark-ink button on blue */
+.bk-lead .reqf .btn{background:var(--red);border-color:var(--red)}
+/* footer back to navy */
+footer{background:var(--navy)!important;color:#fff!important}
+footer a,footer p,footer address,footer li,footer .fine,footer .fine span{color:#fff!important}
+footer .fh{color:var(--yel)!important}
+footer .btn{background:var(--red)!important;border-color:var(--red)!important}
+
 /* WordPress + WooCommerce */
 :root{--btnbg:#e5413b;--btnfg:#fff;--btnr:999px;--pricec:#1c2d6b;--imgr:20px;--offc:#141a2e;--hot:#e5413b}
 .woocommerce span.onsale,.woocommerce span.onsale.off{border-radius:999px;background:#ffd400;color:#141a2e}
