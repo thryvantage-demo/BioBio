@@ -71,3 +71,55 @@
 		start();
 	});
 })();
+/* Dropdown menus: hover or keyboard on desktop; on phones the first tap opens the list, the second follows the link. */
+(function () {
+	var parents = document.querySelectorAll('nav.main .menu-item-has-children');
+	if (!parents.length) { return; }
+	var small = function () { return window.matchMedia('(max-width: 900px)').matches; };
+	function closeAll(except) {
+		parents.forEach(function (li) { if (li !== except) { li.classList.remove('open'); var a = li.querySelector('a'); if (a) { a.setAttribute('aria-expanded', 'false'); } } });
+	}
+	parents.forEach(function (li) {
+		var a = li.querySelector('a');
+		if (!a) { return; }
+		a.setAttribute('aria-haspopup', 'true');
+		a.setAttribute('aria-expanded', 'false');
+		a.addEventListener('click', function (e) {
+			if (!small() || li.classList.contains('open')) { return; }
+			e.preventDefault();
+			closeAll(li);
+			var nav = li.closest('nav'), r = nav.getBoundingClientRect();
+			li.style.setProperty('--subtop', Math.round(r.bottom + 6) + 'px');
+			li.classList.add('open');
+			a.setAttribute('aria-expanded', 'true');
+		});
+		li.addEventListener('focusin', function () { a.setAttribute('aria-expanded', 'true'); });
+		li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) { a.setAttribute('aria-expanded', li.classList.contains('open') ? 'true' : 'false'); } });
+	});
+	document.addEventListener('click', function (e) { if (!e.target.closest('nav.main .menu-item-has-children')) { closeAll(); } });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); if (document.activeElement && document.activeElement.closest('nav.main ul.sub-menu')) { document.activeElement.closest('.menu-item-has-children').querySelector('a').focus(); } } });
+	window.addEventListener('scroll', function () { if (small()) { closeAll(); } }, { passive: true });
+})();
+/* Kadence design: search button in the floating header, and arrows for the department carousel. */
+(function () {
+	var btn = document.querySelector('.ksrch-btn'), box = document.getElementById('ksrch');
+	if (btn && box) {
+		btn.addEventListener('click', function () {
+			var open = box.hidden;
+			box.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			if (open) { var i = box.querySelector('input[type=search]'); if (i) { i.focus(); } }
+		});
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+	}
+	document.querySelectorAll('.bk-deptscroll').forEach(function (row) {
+		var track = row.querySelector('.kt-row-column-wrap');
+		if (!track) { return; }
+		var nav = document.createElement('div'); nav.className = 'kscroll-nav';
+		[['‹', -1, 'Previous departments'], ['›', 1, 'More departments']].forEach(function (b) {
+			var x = document.createElement('button'); x.type = 'button'; x.textContent = b[0]; x.setAttribute('aria-label', b[2]);
+			x.addEventListener('click', function () { track.scrollBy({ left: b[1] * Math.max(260, track.clientWidth * 0.8), behavior: 'smooth' }); });
+			nav.appendChild(x);
+		});
+		row.appendChild(nav);
+	});
+})();
